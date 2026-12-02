@@ -6,8 +6,9 @@ import toast from 'react-hot-toast';
 import { Lock, Mail, Eye, EyeOff } from 'lucide-react';
 
 export default function Login() {
-    const [email, setEmail] = useState('admin@polleria.com');
-    const [password, setPassword] = useState('admin123');
+    // PROY: sin credenciales precargadas ni visibles (rotación de claves, Ley N.° 29733)
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [showPass, setShowPass] = useState(false);
     const [loading, setLoading] = useState(false);
     const { setAuth } = useAuthStore();
@@ -58,7 +59,7 @@ export default function Login() {
                                 type="email"
                                 value={email}
                                 onChange={e => setEmail(e.target.value)}
-                                placeholder="admin@polleria.com"
+                                placeholder="correo@polleria.com"
                                 style={{ paddingLeft: 36 }}
                                 required
                             />
@@ -89,11 +90,9 @@ export default function Login() {
                     </button>
                 </form>
 
-                <div style={{ marginTop: 24, padding: 14, background: 'var(--bg-input)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}>
-                    <p style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 6, fontWeight: 600 }}>CREDENCIALES DE ACCESO</p>
-                    <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>📧 admin@polleria.com</p>
-                    <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>🔑 admin123</p>
-                </div>
+                <p style={{ marginTop: 20, fontSize: 11, color: 'var(--text-muted)', textAlign: 'center' }}>
+                    Acceso solo para personal autorizado. Las credenciales las entrega el administrador.
+                </p>
             </div>
         </div>
     );

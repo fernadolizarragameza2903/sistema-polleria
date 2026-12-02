@@ -1,0 +1,12 @@
+Modelo,Grupo,MAE,RMSE,R2
+Linea base: media movil 7 dias (regla del MVP),Linea base,1.206,1.638,0.045
+Dummy: media de entrenamiento,Linea base,1.282,1.677,-0.001
+Media historica por producto,Referencia,1.112,1.51,0.188
+"APF3 entregado (Ridge alpha=100), metricas reportadas",APF3 entregado,1.142,1.54,0.156
+Ridge [SELECCIONADO],APF3 corregido,1.11,1.512,0.187
+Random Forest,APF3 corregido,1.127,1.534,0.163
+Gradient Boosting,APF3 corregido,1.134,1.531,0.166
+(a) Ridge + variables de negocio,Mejora PROY,1.111,1.509,0.19
+(c) Poisson,Mejora PROY,1.102,1.505,0.194
+(a)+(c) Poisson + variables de negocio,Mejora PROY,1.098,1.503,0.196
+(c) HistGradientBoosting (Poisson),Mejora PROY,1.126,1.519,0.179

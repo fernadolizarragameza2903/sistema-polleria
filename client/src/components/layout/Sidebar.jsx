@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import {
     LayoutDashboard, ShoppingCart, Package, Tag, Users, Truck,
     ClipboardList, BarChart2, Settings, LogOut, ChefHat, ShoppingBag,
-    Warehouse, X, DollarSign, ShieldAlert, Gift, HeartHandshake
+    Warehouse, X, DollarSign, ShieldAlert, Gift, HeartHandshake, BrainCircuit
 } from 'lucide-react';
 import useAuthStore from '../../store/authStore';
 
@@ -11,6 +11,7 @@ const navItems = [
     { to: '/pos', icon: ShoppingCart, label: 'Punto de Venta', roles: ['administrador', 'cajero'] },
     { to: '/ventas', icon: ClipboardList, label: 'Ventas', roles: ['administrador', 'cajero'] },
     { to: '/pedidos', icon: ChefHat, label: 'Pedidos', roles: ['administrador', 'cajero'] },
+    { to: '/demanda', icon: BrainCircuit, label: 'Demanda (IA)', roles: ['administrador', 'cajero'] },
     { to: '/crm', icon: HeartHandshake, label: 'CRM & Fidelidad', roles: ['administrador'] },
     { to: '/productos', icon: Package, label: 'Productos', roles: ['administrador'] },
     { to: '/promociones', icon: Gift, label: 'Promociones', roles: ['administrador'] },

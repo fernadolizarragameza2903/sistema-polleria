@@ -23,9 +23,15 @@ const getOne = async (req, res) => {
     }
 };
 
+// Ley N.° 29733 y D. S. N.° 016-2024-JUS: sin consentimiento informado no se registran datos personales.
+const consintio = (v) => v === true || v === 1 || v === '1' || v === 'true';
+
 const create = async (req, res) => {
     try {
-        const cliente = await Cliente.create(req.body);
+        if (!consintio(req.body.consentimiento_datos)) {
+            return res.status(400).json({ ok: false, msg: 'Falta el consentimiento del cliente para tratar sus datos personales (Ley N.° 29733). Lea el aviso de privacidad y marque la casilla.' });
+        }
+        const cliente = await Cliente.create({ ...req.body, consentimiento_datos: 1, consentimiento_fecha: new Date() });
         res.status(201).json({ ok: true, cliente });
     } catch (err) {
         res.status(500).json({ ok: false, msg: err.message });
@@ -36,7 +42,10 @@ const update = async (req, res) => {
     try {
         const c = await Cliente.findByPk(req.params.id);
         if (!c) return res.status(404).json({ ok: false, msg: 'Cliente no encontrado' });
-        await c.update(req.body);
+        const datos = { ...req.body };
+        if (consintio(datos.consentimiento_datos) && !c.consentimiento_datos) datos.consentimiento_fecha = new Date();
+        if ('consentimiento_datos' in datos) datos.consentimiento_datos = consintio(datos.consentimiento_datos) ? 1 : 0;
+        await c.update(datos);
         res.json({ ok: true, cliente: c });
     } catch (err) {
         res.status(500).json({ ok: false, msg: err.message });

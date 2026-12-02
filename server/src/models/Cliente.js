@@ -14,6 +14,9 @@ const Cliente = sequelize.define('Cliente', {
     fecha_nacimiento: { type: DataTypes.DATEONLY, allowNull: true },
     segmento: { type: DataTypes.ENUM('nuevo', 'frecuente', 'vip', 'inactivo'), defaultValue: 'nuevo' },
     activo: { type: DataTypes.TINYINT(1), defaultValue: 1 },
+    // Ley N.° 29733: consentimiento informado para tratar datos personales
+    consentimiento_datos: { type: DataTypes.TINYINT(1), defaultValue: 0 },
+    consentimiento_fecha: { type: DataTypes.DATE, allowNull: true },
 }, { tableName: 'clientes', timestamps: true });
 
 module.exports = Cliente;

@@ -1,0 +1,6 @@
+Elemento,Contrato APF2,Dataset final PROY,Cambio / justificacion
+Volumen,Minimo 100 filas y 4 semanas,"7,990 filas hasta el 2026-12-04 (232 dias); 6,207 en el periodo del contrato","Se cumple. El periodo del contrato es identico a APF3; del 12/10 al corte se agrega historial simulado (remuestreo de tickets del semestre base, semilla 42)"
+Campos,"fecha, dia_semana, producto_id, producto, tipo_venta, unidades_vendidas, monto_vendido","fecha, dia_semana, producto_id, producto, categoria, tipo_venta, unidades_vendidas, monto_vendido, origen",Se mantienen origen (real|simulado) y categoria
+Particion,"Temporal: train <=30/08, val 31/08-20/09, test 21/09-11/10",La misma,Sin cambio (misma particion que APF3)
+Privacidad,Sin datos personales,"Sin nombre, DNI, telefono ni direccion",Sin cambio; agregado por producto-dia
+Registros reales,No exigidos en APF2,0 con origen = real,Minimo exigido 30. NO alcanzado: se declara la causa en el informe (Tabla 7) y se deja el contraste caso por caso listo en la seccion 9.

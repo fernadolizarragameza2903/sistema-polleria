@@ -46,14 +46,20 @@ app.use('/api/configuracion', require('./routes/configuracionRoutes'));
 app.use('/api/logs', require('./routes/logRoutes'));
 app.use('/api/promociones', require('./routes/promocionesRoutes'));
 app.use('/api/crm', require('./routes/crmRoutes'));
+app.use('/api/ml', require('./routes/mlRoutes'));
 
 // Ruta de salud
-app.get('/api/health', (req, res) => res.json({ ok: true, msg: 'Servidor de Pollería activo 🐔' }));
+app.get('/api/health', (req, res) => {
+    const { estadoModelo } = require('./services/mlService');
+    const m = estadoModelo();
+    res.json({ ok: true, msg: 'Servidor de Pollería activo 🐔', modelo: { cargado: m.cargado, version: m.version } });
+});
 
 // Manejo de errores global
 app.use((err, req, res, next) => {
     console.error(err.stack);
-    res.status(500).json({ ok: false, msg: 'Error interno del servidor', error: err.message });
+    // No se exponen detalles internos al usuario (seguridad, Ley N.° 29733)
+    res.status(500).json({ ok: false, msg: 'Error interno del servidor' });
 });
 
 // Render asigna el puerto en PORT; en local se usa 3001.

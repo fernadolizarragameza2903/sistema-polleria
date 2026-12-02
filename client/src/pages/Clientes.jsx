@@ -3,6 +3,9 @@ import { Plus, Edit, ToggleLeft, ToggleRight, Search, Users } from 'lucide-react
 import api from '../api/axios';
 import toast from 'react-hot-toast';
 import ConfirmModal from '../components/ui/ConfirmModal';
+import useConfigStore from '../store/configStore';
+
+const AVISO_POR_DEFECTO = 'Pollería Paukeñito usará sus datos solo para emitir comprobantes, coordinar entregas y gestionar su programa de puntos. No se comparten con terceros. Puede pedir acceso, rectificación, cancelación u oposición en el local (Ley N.° 29733).';
 
 export default function Clientes() {
     const [clientes, setClientes] = useState([]);
@@ -12,18 +15,21 @@ export default function Clientes() {
     const [search, setSearch] = useState('');
     const [form, setForm] = useState({ nombre: '', documento_tipo: 'DNI', documento_numero: '', telefono: '', email: '', direccion: '', tipo: 'regular' });
     const [confirm, setConfirm] = useState({ open: false, cliente: null });
+    const { config, loaded, fetchConfig } = useConfigStore();
+    useEffect(() => { if (!loaded) fetchConfig(); }, [loaded, fetchConfig]);
 
     const load = () => api.get('/clientes').then(r => setClientes(r.data.clientes)).finally(() => setLoading(false));
     useEffect(() => { load(); }, []);
 
     const openModal = (c = null) => {
         setEditing(c);
-        setForm(c ? { nombre: c.nombre, documento_tipo: c.documento_tipo, documento_numero: c.documento_numero || '', telefono: c.telefono || '', email: c.email || '', direccion: c.direccion || '', tipo: c.tipo } : { nombre: '', documento_tipo: 'DNI', documento_numero: '', telefono: '', email: '', direccion: '', tipo: 'regular' });
+        setForm(c ? { nombre: c.nombre, documento_tipo: c.documento_tipo, documento_numero: c.documento_numero || '', telefono: c.telefono || '', email: c.email || '', direccion: c.direccion || '', tipo: c.tipo, consentimiento_datos: !!c.consentimiento_datos } : { nombre: '', documento_tipo: 'DNI', documento_numero: '', telefono: '', email: '', direccion: '', tipo: 'regular', consentimiento_datos: false });
         setModal(true);
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!editing && !form.consentimiento_datos) return toast.error('Falta el consentimiento del cliente (Ley N.° 29733)');
         try {
             if (editing) { await api.put(`/clientes/${editing.id}`, form); toast.success('Cliente actualizado'); }
             else { await api.post('/clientes', form); toast.success('Cliente creado'); }
@@ -66,7 +72,10 @@ export default function Clientes() {
                                     <td style={{ color: 'var(--text-muted)', fontSize: 12 }}>{c.email || '—'}</td>
                                     <td><span className={`chip ${tipoChip(c.tipo)}`}>{c.tipo}</span></td>
                                     <td><span className="stat-badge badge-purple">{c.puntos} pts</span></td>
-                                    <td><span className={`chip ${c.activo ? 'chip-success' : 'chip-error'}`}>{c.activo ? 'Activo' : 'Inactivo'}</span></td>
+                                    <td>
+                                        <span className={`chip ${c.activo ? 'chip-success' : 'chip-error'}`}>{c.activo ? 'Activo' : 'Inactivo'}</span>
+                                        {!c.consentimiento_datos && <span className="chip chip-warning" title="Sin consentimiento registrado (Ley N.° 29733)" style={{ marginLeft: 4 }}>Sin consent.</span>}
+                                    </td>
                                     <td><div style={{ display: 'flex', gap: 6 }}>
                                         <button className="btn btn-sm btn-secondary" onClick={() => openModal(c)}><Edit size={12} /></button>
                                         <button
@@ -101,6 +110,14 @@ export default function Clientes() {
                                 </div>
                                 <div className="form-group"><label className="form-label">Dirección</label><textarea className="form-control" value={form.direccion} onChange={e => setForm({ ...form, direccion: e.target.value })} /></div>
                                 <div className="form-group"><label className="form-label">Tipo de Cliente</label><select className="form-control" value={form.tipo} onChange={e => setForm({ ...form, tipo: e.target.value })}><option value="regular">Regular</option><option value="frecuente">Frecuente</option><option value="corporativo">Corporativo</option></select></div>
+                                <div className="form-group" style={{ padding: 10, borderRadius: 8, background: 'var(--bg-input)', border: '1px solid var(--border)' }}>
+                                    <div style={{ fontSize: 11, fontWeight: 600, marginBottom: 4 }}>AVISO DE PRIVACIDAD</div>
+                                    <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.5 }}>{config.aviso_privacidad || AVISO_POR_DEFECTO}</div>
+                                    <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, marginTop: 8 }}>
+                                        <input type="checkbox" checked={!!form.consentimiento_datos} onChange={e => setForm({ ...form, consentimiento_datos: e.target.checked })} />
+                                        El cliente leyó el aviso y autoriza el uso de sus datos *
+                                    </label>
+                                </div>
                             </div>
                             <div className="modal-footer">
                                 <button type="button" className="btn btn-secondary" onClick={() => setModal(false)}>Cancelar</button>

@@ -23,3 +23,7 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Respaldo de la base con datos (no se publica: Ley N.° 29733) y respaldos locales
+polleria_db.sql
+respaldos/

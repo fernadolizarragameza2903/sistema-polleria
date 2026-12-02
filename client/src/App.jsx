@@ -20,6 +20,7 @@ import Logs from './pages/Logs';
 import Promociones from './pages/Promociones';
 import CRM from './pages/CRM';
 import CRMPerfilCliente from './pages/CRMPerfilCliente';
+import Demanda from './pages/Demanda';
 import useAuthStore from './store/authStore';
 
 function HomeRedirect() {
@@ -52,6 +53,7 @@ export default function App() {
                     <Route path="crm/cliente/:id" element={<RoleRoute roles={['administrador']}><CRMPerfilCliente /></RoleRoute>} />
                     <Route path="clientes" element={<RoleRoute roles={['administrador', 'cajero']}><Clientes /></RoleRoute>} />
                     <Route path="proveedores" element={<RoleRoute roles={['administrador']}><Proveedores /></RoleRoute>} />
+                    <Route path="demanda" element={<RoleRoute roles={['administrador', 'cajero']}><Demanda /></RoleRoute>} />
                     <Route path="caja" element={<RoleRoute roles={['administrador', 'cajero']}><Caja /></RoleRoute>} />
                     <Route path="reportes" element={<RoleRoute roles={['administrador']}><Reportes /></RoleRoute>} />
                     <Route path="configuracion" element={<RoleRoute roles={['administrador']}><Configuracion /></RoleRoute>} />

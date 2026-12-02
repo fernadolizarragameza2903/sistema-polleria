@@ -1,0 +1,9 @@
+Modelo,Grupo,Hiperparametros,MAE_CV_train,DE_CV,MAE_val,R2_val
+Ridge,APF3 corregido,{'m__alpha': 1},1.1763072265699188,0.06903790414789748,1.1694661458523437,0.13858974350295516
+Random Forest,APF3 corregido,"{'m__max_depth': 3, 'm__min_samples_leaf': 10}",1.2029963323460644,0.07013542693900625,1.215687275605002,0.08643264493669156
+Gradient Boosting,APF3 corregido,"{'m__learning_rate': 0.1, 'm__max_depth': 1, 'm__n_estimators': 100}",1.1920846945980967,0.058036739662759546,1.19812277184496,0.09928019143560696
+Media historica por producto,Referencia,-,,,1.182164729408824,0.1352045121758192
+(a) Ridge + variables de negocio,Mejora PROY,{'m__alpha': 1},1.1858787242048263,0.06591446423449776,1.1657256999619208,0.1384721165421684
+(c) Poisson,Mejora PROY,{'m__alpha': 0.01},1.1767881568779408,0.07448473760440061,1.176356566916111,0.13251217940696502
+(a)+(c) Poisson + variables de negocio,Mejora PROY,{'m__alpha': 0.01},1.1957215117682118,0.07239793541641106,1.1697025809308965,0.13694067899350393
+(c) HistGradientBoosting (Poisson),Mejora PROY,"{'m__learning_rate': 0.03, 'm__max_depth': 2, 'm__max_iter': 100, 'm__min_samples_leaf': 20}",1.206127245188161,0.06191282645839026,1.198417628149394,0.10924816664734138

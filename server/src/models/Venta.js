@@ -18,6 +18,8 @@ const Venta = sequelize.define('Venta', {
     vuelto: { type: DataTypes.DECIMAL(10, 2), defaultValue: 0 },
     estado: { type: DataTypes.ENUM('pendiente', 'completada', 'anulada'), defaultValue: 'completada' },
     observaciones: { type: DataTypes.TEXT },
+    // real = venta de la operación de la MiPYME; simulado = datos de prueba autorizados; prueba = demos del equipo
+    origen: { type: DataTypes.ENUM('real', 'simulado', 'prueba'), defaultValue: 'prueba' },
 }, { tableName: 'ventas', timestamps: true });
 
 module.exports = Venta;

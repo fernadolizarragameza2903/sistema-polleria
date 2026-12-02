@@ -4,6 +4,7 @@ const { imprimirTicket } = require('../services/printerService');
 const { descontarStock, restituirStock, otorgarPuntos } = require('../services/stockService');
 const { normalizarDatosPedido, crearPedidoDeVenta } = require('../services/pedidoService');
 const { rangoUTC, esFechaValida } = require('../helpers/fechasNegocio');
+const ml = require('../services/mlService');
 
 const { Op } = require('sequelize');
 
@@ -125,6 +126,10 @@ const create = async (req, res) => {
     }
     const vuelto = esEfectivo ? +(monto_recibido - totalNum).toFixed(2) : 0;
 
+    // Origen del dato (columna origen, condición 5 del PROY): 'real' solo cuando la MiPYME opera el sistema.
+    let origen = 'prueba';
+    try { origen = (await ml.leerConfigML()).origenVentas; } catch (_) { /* si falla, se rotula como prueba */ }
+
     const t = await sequelize.transaction();
     try {
         // La caja la decide el servidor: siempre la que está abierta.
@@ -134,9 +139,13 @@ const create = async (req, res) => {
             return res.status(400).json({ ok: false, msg: 'Debes abrir la caja antes de registrar ventas' });
         }
 
-        // Generar número de comprobante
-        const count = await Venta.count({ transaction: t });
-        const numero = `T-${String(count + 1).padStart(6, '0')}`;
+        // Número de comprobante: continúa la serie T- (último número + 1), no el total de ventas
+        const ultima = await Venta.findOne({
+            where: { numero_comprobante: { [Op.like]: 'T-%' } },
+            order: [['numero_comprobante', 'DESC']], attributes: ['numero_comprobante'], transaction: t,
+        });
+        const siguiente = (parseInt(ultima?.numero_comprobante?.slice(2), 10) || 0) + 1;
+        const numero = `T-${String(siguiente).padStart(6, '0')}`;
 
         const venta = await Venta.create({
             numero_comprobante: numero,
@@ -145,6 +154,7 @@ const create = async (req, res) => {
             subtotal, igv, descuento, total: totalNum, metodo_pago, monto_recibido, vuelto, observaciones,
             // Un delivery queda pendiente hasta que el repartidor lo entrega y cobra.
             estado: esDelivery ? 'pendiente' : 'completada',
+            origen,
         }, { transaction: t });
 
         await DetalleVenta.bulkCreate(detalles.map(d => ({
@@ -163,7 +173,11 @@ const create = async (req, res) => {
         else await otorgarPuntos({ venta, transaction: t });
 
         await t.commit();
-        res.status(201).json({ ok: true, venta: venta.toJSON(), pedido });
+
+        // Predicción de demanda de mañana para los productos vendidos (no bloquea ni anula la venta si falla).
+        let demanda = null;
+        try { demanda = await ml.demandaTrasVenta(detalles, req.user.id); } catch (e) { console.error('Predicción tras venta:', e.message); }
+        res.status(201).json({ ok: true, venta: venta.toJSON(), pedido, demanda });
 
         await audit({ usuario_id: req.user.id, accion: 'VENTA_CREAR', modulo: 'ventas', descripcion: `Venta registrada: ${numero} por S/. ${totalNum.toFixed(2)}${pedido ? ` (delivery ${pedido.numero_pedido})` : ''}`, ip: req.ip, datos: { venta_id: venta.id, total: totalNum } });
     } catch (err) {

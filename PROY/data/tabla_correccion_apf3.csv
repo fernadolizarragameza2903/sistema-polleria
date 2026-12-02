@@ -1,0 +1,7 @@
+N,Observacion,Correccion aplicada,Evidencia
+1,Coherencia de los datos generados,"Los 7 criterios se re-ejecutan con reglas verificables y assert (antes 6 criterios descriptivos, sin umbral y el 5 se evaluaba con el test)","Seccion 2: ficha_coherencia_proy.csv, 7/7 cumplidos"
+2,Pipeline sin fuga: seleccion de los 12 productos,"Los 12 productos se eligen solo con datos de entrenamiento (APF3 usaba todo el periodo, incluido el test)",Seccion 4: assert de que la lista no cambia
+3,Pipeline sin fuga: validacion cruzada 'temporal',"En APF3 las filas estaban ordenadas por producto y TimeSeriesSplit cortaba por bloques de producto, no por fecha. Se ordena por fecha y se verifica que cada pliegue valida solo dias posteriores",Seccion 4: tabla de pliegues con fechas; seccion 6: nuevo alpha
+4,Justificacion del modelo elegido,Los 3 algoritmos de APF3 y la media historica por producto compiten en la misma validacion; todos los candidatos se reentrenan igual (train+val) antes del test,Seccion 6: seleccion_validacion_proy.csv
+5,Linea base explicita,Se declara la regla que hoy usa el MVP (media movil de 7 dias) y el Dummy (media de entrenamiento) en todas las tablas,Secciones 5 y 8
+6,Comparacion justa con el test una sola vez,Bandera TEST_USADO con assert; ninguna decision posterior usa el test,Seccion 8

@@ -1,0 +1,109 @@
+producto_id,producto,categoria,precio,precio_costo
+1,Oferta 5,Pollos a la Leña - Ofertas,88.0,36.5
+2,Oferta 6,Pollos a la Leña - Ofertas,93.0,41.0
+3,Oferta Paukeñito,Pollos a la Leña - Ofertas,18.0,7.93
+4,Oferta con Chorizo,Pollos a la Leña - Ofertas,20.0,9.31
+5,Oferta Choribrasa,Pollos a la Leña - Ofertas,24.0,10.0
+6,Oferta Leña a lo Pobre,Pollos a la Leña - Ofertas,19.0,7.99
+7,Oferta Mostro,Pollos a la Leña - Ofertas,18.0,8.05
+8,Of. Mostro a lo Paukeñito,Pollos a la Leña - Ofertas,21.0,9.5
+9,Oferta Brasa,Pollos a la Leña - Ofertas,22.0,10.0
+10,Mostrito,Ofertas Especiales,13.0,5.5
+11,Mostrito a lo Pobre,Ofertas Especiales,15.0,6.53
+12,Sabrocito,Ofertas Especiales,15.0,6.57
+13,Salchipapa,Menú para Niños,10.0,4.16
+14,Salchipapa a lo Pobre,Menú para Niños,13.0,5.27
+15,Chorizo a la Parrilla,Menú para Niños,13.0,4.98
+16,La Goleadora,Parrillas,65.0,30.5
+17,Parrilla Bi Personal,Parrillas,58.0,25.0
+18,Parrilla Personal,Parrillas,40.0,19.5
+19,Parrillada Familiar 1,Parrillas,85.0,39.0
+20,Parrillada Familiar 2,Parrillas,95.0,46.0
+21,Tallarín con churrasco,Tallarines y Sopas,22.0,9.5
+22,Tallarín con bistec,Tallarines y Sopas,22.0,9.5
+23,Tallarín con chuleta,Tallarines y Sopas,20.0,8.01
+24,Tallarín con pechuga,Tallarines y Sopas,20.0,8.07
+25,Tallarín con 1/4 pollo,Tallarines y Sopas,20.0,9.05
+26,Dieta de Pollo,Tallarines y Sopas,12.0,5.39
+27,Sopa a la Minuta,Tallarines y Sopas,15.0,6.61
+28,Sustancia de Carne,Tallarines y Sopas,15.0,6.8
+29,Pechuga Paukeñito,Pechugas y Anticuchos,23.0,10.5
+30,Pechuga Paukeñito con Anticucho,Pechugas y Anticuchos,26.0,11.0
+31,Pechuga Saborizada (Ajo/Limón/Orégano/Chimichurri),Pechugas y Anticuchos,20.0,8.77
+32,Pechuga Saborizada + Anticucho de Res,Pechugas y Anticuchos,24.0,11.0
+33,Pechuga Saborizada + Chorizo + Anticucho,Pechugas y Anticuchos,27.0,11.5
+34,3 Palitos de Anticucho de Res,Pechugas y Anticuchos,25.0,11.0
+35,2 Palitos de Anticucho de Pollo,Pechugas y Anticuchos,20.0,9.54
+36,Porción de Mollejitas,Pechugas y Anticuchos,18.0,8.36
+37,2 Palitos de Brochetas de Pollo,Pechugas y Anticuchos,25.0,11.5
+38,Bisteck de Res,Carnes a la Parrilla,24.0,10.5
+39,Bisteck de Res con Anticucho,Carnes a la Parrilla,27.0,13.0
+40,Churrasco de Res,Carnes a la Parrilla,22.0,10.0
+41,Churrasco de Res con Anticucho,Carnes a la Parrilla,25.0,11.5
+42,Churrasco de Res Especial,Carnes a la Parrilla,30.0,14.0
+43,Chuleta de Cerdo,Carnes a la Parrilla,20.0,9.53
+44,Oferta Carretillera 1 - Palito de anticucho,Carnes a la Parrilla,27.0,12.5
+45,Oferta Carretillera 2 - Churrasco,Carnes a la Parrilla,32.0,14.0
+46,Oferta Carretillera 3 - Bistec,Carnes a la Parrilla,29.0,13.5
+47,Oferta Carretillera 4 - Chuleta,Carnes a la Parrilla,28.0,13.5
+48,Lomo Saltado,Platos Criollos y Guarniciones,22.0,8.5
+49,Lomo Saltado a lo Pobre,Platos Criollos y Guarniciones,25.0,9.5
+50,Pollo Saltado,Platos Criollos y Guarniciones,20.0,8.11
+51,Tallarín Saltado de Carne,Platos Criollos y Guarniciones,22.0,8.0
+52,Tallarín Saltado de Pollo,Platos Criollos y Guarniciones,20.0,7.5
+53,Bisteck a lo Pobre,Platos Criollos y Guarniciones,28.0,11.5
+54,Pechuga a lo Pobre,Platos Criollos y Guarniciones,26.0,10.0
+55,Chaufa de Pollo,Platos Criollos y Guarniciones,14.0,5.34
+56,Chaufa de Carne,Platos Criollos y Guarniciones,17.0,5.97
+57,Chaufa Mixto,Platos Criollos y Guarniciones,18.0,6.54
+58,Aeropuerto,Platos Criollos y Guarniciones,18.0,6.43
+59,Porción de Papas Fritas,Platos Criollos y Guarniciones,16.0,5.64
+60,1/2 Porción de Papas Fritas,Platos Criollos y Guarniciones,12.0,4.71
+61,Ensalada Fresca,Platos Criollos y Guarniciones,8.0,3.23
+62,1/2 Porción de Ensalada,Platos Criollos y Guarniciones,6.0,2.14
+63,1/4 de Ensalada,Platos Criollos y Guarniciones,3.0,1.16
+64,Porción de Arroz,Platos Criollos y Guarniciones,10.0,3.78
+65,Promoción 1,Promociones a la Parrilla,72.0,32.5
+66,Promoción 2,Promociones a la Parrilla,72.0,31.0
+67,Promoción 3,Promociones a la Parrilla,82.0,39.0
+68,Promoción 4,Promociones a la Parrilla,62.0,28.5
+69,Promoción 5,Promociones a la Parrilla,65.0,29.0
+70,Promoción 6,Promociones a la Parrilla,46.0,20.5
+71,Promoción 7,Promociones a la Parrilla,46.0,22.0
+72,Promoción 8,Promociones a la Parrilla,36.0,17.5
+73,Promoción 9,Promociones a la Parrilla,17.0,7.71
+74,Promoción 10,Promociones a la Parrilla,15.0,6.81
+75,Promoción Anticuchos,Promociones a la Parrilla,25.0,11.5
+76,Promoción Churrasco,Promociones a la Parrilla,22.0,9.5
+77,Pollo beneficiado (kg),Insumos (no se venden),0.0,7.2
+78,Pechuga cruda (kg),Insumos (no se venden),0.0,10.2
+79,Molleja cruda (kg),Insumos (no se venden),0.0,10.5
+80,Gas GLP balón 45 kg,Insumos (no se venden),0.0,185.0
+81,Papa blanca (kg),Insumos (no se venden),0.0,1.9
+82,Cebolla roja (kg),Insumos (no se venden),0.0,2.0
+83,Tomate (kg),Insumos (no se venden),0.0,2.4
+84,Carne de res cruda (kg),Insumos (no se venden),0.0,26.0
+85,Cerdo para chuleta (kg),Insumos (no se venden),0.0,15.5
+86,Chorizo crudo (kg),Insumos (no se venden),0.0,14.0
+87,Corazón de res crudo (kg),Insumos (no se venden),0.0,15.5
+88,Aceite vegetal bidón 20 L,Insumos (no se venden),0.0,88.0
+89,Arroz saco 50 kg,Insumos (no se venden),0.0,165.0
+90,Fideo tallarín (kg),Insumos (no se venden),0.0,3.6
+91,Leña seca saco 25 kg,Insumos (no se venden),0.0,18.0
+92,Carbón vegetal saco 10 kg,Insumos (no se venden),0.0,22.0
+93,Inca Kola 500 ml,Bebidas,3.5,2.2
+94,Coca-Cola 500 ml,Bebidas,3.5,2.2
+95,Inca Kola 1 L,Bebidas,7.0,4.6
+96,Coca-Cola 1 L,Bebidas,7.0,4.6
+97,Inca Kola 1.5 L,Bebidas,9.0,6.2
+98,Coca-Cola 1.5 L,Bebidas,9.0,6.2
+99,Inca Kola 2.25 L,Bebidas,12.0,8.5
+100,Agua San Luis 625 ml,Bebidas,2.5,1.2
+101,Chicha Morada (vaso),Bebidas,3.0,0.8
+102,Chicha Morada (jarra 1 L),Bebidas,10.0,3.0
+103,Limonada (vaso),Bebidas,3.0,0.8
+104,Limonada (jarra 1 L),Bebidas,10.0,3.0
+105,Maracuyá (jarra 1 L),Bebidas,10.0,3.2
+106,Cerveza Pilsen 630 ml,Bebidas,8.0,5.5
+107,Cerveza Cusqueña 620 ml,Bebidas,9.0,6.2
+108,Infusión (manzanilla/anís/té),Bebidas,2.0,0.3

@@ -138,6 +138,13 @@ export default function POS() {
                 tipoVenta,
             });
             toast.success(res.data.pedido ? `Pedido ${res.data.pedido.numero_pedido} enviado a Pedidos` : '¡Venta registrada con éxito!');
+            // PROY: la venta dispara la predicción de demanda de mañana para los productos vendidos
+            const dem = res.data.demanda;
+            if (dem?.resultados?.length) {
+                const lineas = dem.resultados.map(r => `${r.producto}: preparar ${r.unidades_sugeridas} u.${r.alerta ? ` ⚠ ${r.alerta}` : ''}`).join('\n');
+                const titulo = dem.estado === 'ok' ? 'Demanda estimada para mañana' : 'Demanda para mañana (regla de respaldo)';
+                (dem.estado === 'ok' && !dem.resultados.some(r => r.alerta) ? toast : toast.error)(`${titulo}\n${lineas}`, { duration: 7000, icon: '📈', style: { whiteSpace: 'pre-line', maxWidth: 420 } });
+            }
             setDeliveryOpen(false);
             clear();
             setClienteId('');

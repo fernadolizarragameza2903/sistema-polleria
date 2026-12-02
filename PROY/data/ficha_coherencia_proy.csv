@@ -1,0 +1,8 @@
+Criterio,Regla verificable,Resultado PROY,Cumple
+1. Escala del negocio,"Venta media diaria entre S/ 300 y S/ 3,000 y ningun dia > S/ 10,000","Media S/ 855 (min 307, max 2,412); 49 u./dia; ~S/ 25,662/mes",True
+2. Rangos y unidades,"0 violaciones de rango, 0 nulos, 0 fechas futuras, precio implicito S/ 0.5-200",Violaciones 0; nulos 0; futuras 0; precio fuera de rango 0,True
+3. Consistencia logica y temporal,"0 duplicados de grano, dia_semana coherente, tipos de venta permitidos","Duplicados 0; dia_semana incoherente 0; tipos ['delivery', 'llevar', 'local']",True
+4. Relaciones plausibles,Domingo > lun-jue; fecha especial entre 1x y 3x un dia normal,Domingo 65 vs lun-jue 43 u./dia; especiales 95 vs normales 48 (1.97x),True
+5. Senal ni nula ni perfecta,R2 en validacion de un modelo simple entre 0.02 y 0.98,R2 validacion = 0.133 (senal presente pero debil; no hay fuga ni simulacion trivial),True
+6. Coherencia con el Contrato de Datos,"Campos del contrato presentes, >= 100 filas y >= 4 semanas","Campos OK=True; 7,990 filas; 33.7 semanas",True
+7. Mezcla real + simulado,Origen solo real|simulado; los reales (condicion 5) no entran al entrenamiento,Entrenamiento: {'simulado': 7990}; reales para contraste: 0,True

@@ -1,0 +1,28 @@
+{
+ "entrada": {
+  "fecha": "YYYY-MM-DD (dia a predecir)",
+  "producto_id": "entero, uno de [3, 4, 6, 7, 10, 59, 93, 94, 95, 100, 101, 103]"
+ },
+ "entrada_avanzada_opcional": {
+  "unidades_ayer": ">= 0",
+  "unidades_hace_7_dias": ">= 0",
+  "media_7_dias": ">= 0",
+  "media_14_dias": ">= 0",
+  "nota": "si no se envian, el backend las calcula desde detalle_ventas"
+ },
+ "salida": {
+  "prediccion_id": "id en la tabla predicciones",
+  "fecha": "YYYY-MM-DD",
+  "producto_id": "entero",
+  "producto": "texto",
+  "unidades_predichas": "decimal",
+  "unidades_sugeridas": "entero (umbral por costo)",
+  "intervalo_80": "[inferior, superior]",
+  "probabilidad_cubrir_demanda": "0-1",
+  "fuente": "modelo | respaldo_media_movil",
+  "alerta": "texto o null",
+  "mensaje": "explicacion en lenguaje de negocio",
+  "modelo_version": "PROY-2026-12-04-f80942ff",
+  "fecha_hora": "ISO 8601"
+ }
+}

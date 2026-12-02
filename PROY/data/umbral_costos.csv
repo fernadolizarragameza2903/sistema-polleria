@@ -1,0 +1,13 @@
+producto_id,producto,precio,costo,perecible,costo_faltar,costo_sobrar,nivel_servicio,margen
+3,Oferta Paukeñito,18.0,7.93,True,10.07,7.93,0.559,-0.10258404146296803
+4,Oferta con Chorizo,20.0,9.31,True,10.69,9.31,0.534,-0.17344690874936336
+6,Oferta Leña a lo Pobre,19.0,7.99,True,11.01,7.99,0.579,-0.012804566317662249
+7,Oferta Mostro,18.0,8.05,True,9.95,8.05,0.553,-0.11173296857015007
+10,Mostrito,13.0,5.5,True,7.5,5.5,0.577,-0.024549762672248877
+59,Porción de Papas Fritas,16.0,5.64,True,10.36,5.64,0.648,0.16430724378517497
+93,Inca Kola 500 ml,3.5,2.2,False,1.3,0.22,0.855,1.5929455663154235
+94,Coca-Cola 500 ml,3.5,2.2,False,1.3,0.22,0.855,1.5929455663154235
+95,Inca Kola 1 L,7.0,4.6,False,2.4,0.46,0.839,1.2652665532019214
+100,Agua San Luis 625 ml,2.5,1.2,False,1.3,0.12,0.915,2.1659266227675205
+101,Chicha Morada (vaso),3.0,0.8,True,2.2,0.8,0.733,0.6050440906261432
+103,Limonada (vaso),3.0,0.8,True,2.2,0.8,0.733,0.6050440906261432

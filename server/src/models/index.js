@@ -19,6 +19,7 @@ const CajaEgreso = require('./CajaEgreso');
 const AuditLog = require('./AuditLog');
 const Promocion = require('./Promocion');
 const CrmInteraccion = require('./CrmInteraccion');
+const Prediccion = require('./Prediccion');
 
 // ===========================================
 // ASOCIACIONES
@@ -98,9 +99,15 @@ CrmInteraccion.belongsTo(Cliente, { foreignKey: 'cliente_id', as: 'cliente' });
 Usuario.hasMany(CrmInteraccion, { foreignKey: 'usuario_id' });
 CrmInteraccion.belongsTo(Usuario, { foreignKey: 'usuario_id', as: 'usuario' });
 
+// Predicciones del modelo de demanda (PROY)
+Producto.hasMany(Prediccion, { foreignKey: 'producto_id' });
+Prediccion.belongsTo(Producto, { foreignKey: 'producto_id', as: 'producto' });
+Usuario.hasMany(Prediccion, { foreignKey: 'usuario_id' });
+Prediccion.belongsTo(Usuario, { foreignKey: 'usuario_id', as: 'usuario' });
+
 module.exports = {
     sequelize,
     Rol, Usuario, Categoria, Producto, Cliente, Proveedor,
     Caja, CajaEgreso, Venta, DetalleVenta, Pedido, Compra, DetalleCompra,
-    InventarioMovimiento, Configuracion, AuditLog, Promocion, CrmInteraccion
+    InventarioMovimiento, Configuracion, AuditLog, Promocion, CrmInteraccion, Prediccion
 };
